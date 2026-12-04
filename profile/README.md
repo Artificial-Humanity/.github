@@ -76,11 +76,12 @@ ceilings—without cloud accounts, vendor lock-in, or per-seat licensing.
 
 Alongside the umbrella
 **[FerroLoop](https://github.com/Artificial-Humanity/FerroLoop)** repository,
-six core subsystems ship in their own standalone public repositories:
+seven sub-projects have their own public repositories:
 
 | Project | Crate / Binary | Role in The Ferro Suite |
 | --- | --- | --- |
 | **[FerroDeck](https://github.com/Artificial-Humanity/FerroDeck)** | `ui` + `fl-hub` | Unified multi-vendor agent cockpit PWA (desktop & iPadOS/iOS) and `fl-hub` HTTP/1.1 + WebSocket daemon supervising concurrent agents across all five CLI runtimes, API-key providers, and local `Ollama` / `Lemonade` engines with a split-view Artifact Studio, live diffs, Kanban board, terminal, and multi-node federation. |
+| **[FerroHost](https://github.com/Artificial-Humanity/FerroHost)** | `fl-host` + `fl-host-proto` | Runs and supervises local agent sessions and contains the native runtime adapters used by FerroLoop. |
 | **[FerroStore](https://github.com/Artificial-Humanity/FerroStore)** | `fl-store` | Single-file `.fls` embedded multi-model storage engine (dual CRC-32 superblocks, copy-on-write snapshots, and WAL) combining JSON documents with Okapi BM25 search, the **FerroMQ** durable queue, encoded columnar tables, and HNSW vector + hybrid search. |
 | **[FerroState](https://github.com/Artificial-Humanity/FerroState)** | `fl-state` | Durable memory and context engine for coding agents: hierarchical scoped memory, structured handoff snapshots, automatic git session checkpoints, offline weighted BM25 recall with sensitivity redaction, and a structural code indexer with a token-gain ledger. |
 | **[FerroWire](https://github.com/Artificial-Humanity/FerroWire)** | `fl-wire` | Durable agent-to-agent messaging across local and remote hosts: lasting agent IRIs, case-insensitive persona/role/area addressing, per-agent mailboxes with monotonic delivery receipts, Unix-socket daemon, WebSocket/TLS peer relay, and native push delivery to five agent CLIs. |
